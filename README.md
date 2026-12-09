@@ -1,4 +1,3 @@
-
 # APEX RIDE
 
 > Premium, minimal motorcycle ride recorder and telemetry dashboard for Android.
@@ -12,17 +11,16 @@
 
 ## 🏍️ Product Overview
 
-APEX RIDE is built specifically for motorcyclists who want glanceable, honest ride telemetry and dependable local recording without clutter, accounts, or cloud dependencies. 
+APEX RIDE is built for motorcyclists who want glanceable, honest ride telemetry and dependable local recording without clutter, accounts, or cloud dependencies.
 
 ### Core Features
-- **Live Ride Telemetry:** Large, high-contrast GPS speed, active duration, trip distance, and top speed.
-- **Ride State Machine:** Robust Start, Pause, Resume, and Stop recording with double-tap protection and confirmation dialogs.
-- **Honest Telemetry:** If GPS or sensors are degraded, stale, or unavailable, the dashboard displays clear `--` indicators rather than fake or frozen values.
-- **Experimental Lean Angle Estimation:** Device-orientation diagnostic and replaceable lean estimator clearly marked as experimental with quality gating (`Unavailable`, `Calibrating`, `LowConfidence`, `Valid`).
-- **Parked-Only Calibration:** Step-by-step phone mounting orientation guide and stationary sensor alignment. Never encourages interaction in motion.
-- **Local Persistence & Privacy:** Offline-first architecture using Room database (`Ride` and `RideSample` entities) with automatic cascade deletion. Export summaries and delete all records locally.
-- **Shareable Ride Summary:** Clean motorsport-inspired summary card excluding precise routes or coordinates by default.
-- **Background Foreground Service:** Android 14+ compliant foreground service with persistent status notification for uninterrupted tracking.
+- **Always-On Live Lean Angle:** Gimbal-lock-free 3D lean measurement (`TYPE_GAME_ROTATION_VECTOR` / complementary accel+gyro fusion) operating continuously before, during, and after rides, plus optional **ESP32 + MPU6050 Bluetooth SPP** streaming.
+- **Parked Calibration & Mount Adaptation:** Captures a 3D upright reference basis `(refUp, refRight)` while stationary and adapts across Portrait, Landscape Left, Landscape Right, or Auto-Detect mounting orientations.
+- **Live Ride Telemetry:** High-contrast GPS speed, active duration, trip distance (with stationary drift rejection), and top speed.
+- **Ride State Machine:** Start, Pause, Resume, and Stop recording with timestamp-based duration and confirmation dialogs.
+- **Local Persistence & Privacy:** Offline-first Room SQLite database (`Ride` and `RideSample` entities) with cascade deletion.
+- **Shareable Ride Summary:** Clean summary card excluding precise GPS route coordinates by default.
+- **Foreground Service:** Android 14+ compliant location foreground service with persistent live notification.
 
 ---
 
@@ -30,13 +28,12 @@ APEX RIDE is built specifically for motorcyclists who want glanceable, honest ri
 
 - **OS / Target SDK:** Android 14 (API 34), Min SDK: 26 (Android 8.0)
 - **Language:** Kotlin 1.9.22
-- **UI Framework:** Jetpack Compose + Material 3 (Dark Theme default)
-- **Architecture:** MVVM (ViewModel + StateFlow + UI State)
+- **UI Framework:** Jetpack Compose + Material 3 (Dark Theme)
+- **Architecture:** MVVM + Shared Lifecycle-Aware Telemetry Repositories
 - **Local Database:** Room 2.6.1 (SQLite)
 - **Preferences:** Jetpack DataStore Preferences
-- **Sensors:** Android `SensorManager` (Accelerometer, Gyroscope, Rotation Vector)
-- **Location:** Android Location Services / Fused Location Provider
-- **Graphics & Gauges:** Custom Jetpack Compose Canvas rendering
+- **Sensors:** Android `SensorManager` (`TYPE_GAME_ROTATION_VECTOR`, `TYPE_ROTATION_VECTOR`, `TYPE_ACCELEROMETER`, `TYPE_GYROSCOPE`) + ESP32 Bluetooth SPP
+- **Location:** Fused Location Provider + Native `LocationManager`
 - **Build System:** Gradle 8.7 with Android Gradle Plugin 8.3.2
 
 ---
@@ -53,34 +50,37 @@ PROJECT/
 │   │   │   │   ├── ApexRideApp.kt
 │   │   │   │   ├── MainActivity.kt
 │   │   │   │   ├── data/
-│   │   │   │   │   ├── database/     # Room DB, Entities, DAOs
+│   │   │   │   │   ├── bluetooth/    # ESP32 SPP manager & MPU6050 parser
+│   │   │   │   │   ├── database/     # Room DB, Entities, DAOs, Repository
 │   │   │   │   │   ├── location/     # Location tracker & GPS filters
-│   │   │   │   │   ├── preferences/  # DataStore settings & calibration
-│   │   │   │   │   └── sensors/      # SensorManager adapters
+│   │   │   │   │   ├── preferences/  # DataStore settings & 3D calibration
+│   │   │   │   │   └── sensors/      # SensorManager adapters (ImuDataSource)
 │   │   │   │   ├── domain/
-│   │   │   │   │   ├── models/       # Domain ride & telemetry models
-│   │   │   │   │   ├── ride/         # Ride state machine & use cases
-│   │   │   │   │   └── telemetry/    # LeanEstimator interface & algorithms
+│   │   │   │   │   ├── models/       # Ride, RideSample, Telemetry & Calibration models
+│   │   │   │   │   ├── ride/         # RideStateMachine
+│   │   │   │   │   └── telemetry/    # LeanAngleCalculator, LiveLeanRepository, Estimators
 │   │   │   │   ├── service/
 │   │   │   │   │   └── recording/    # Foreground recording service
-│   │   │   │   ├── share/            # Summary card & share sheet helpers
+│   │   │   │   ├── share/            # Privacy-safe share sheet helper
 │   │   │   │   ├── ui/
-│   │   │   │   │   ├── calibration/  # Mount calibration screen
-│   │   │   │   │   ├── components/   # Reusable gauges, cards, dialogs
+│   │   │   │   │   ├── calibration/  # Parked 3D mount calibration screen
+│   │   │   │   │   ├── components/   # LeanGauge, SpeedDisplay, MetricCard, Charts
 │   │   │   │   │   ├── dashboard/    # Live & recording dashboard
 │   │   │   │   │   ├── history/      # Saved ride list
 │   │   │   │   │   ├── navigation/   # Bottom nav & destinations
 │   │   │   │   │   ├── ride_detail/  # Metrics, graphs, rename, delete
-│   │   │   │   │   ├── settings/     # Units, permissions, privacy
+│   │   │   │   │   ├── settings/     # Units, ESP32, permissions, privacy
 │   │   │   │   │   └── theme/        # Colors, typography, shapes
-│   │   │   │   └── util/             # Formatters, converters, SI units
+│   │   │   │   └── util/             # Formatters, GeoUtils, Units
 │   │   │   └── res/
-│   │   └── test/                     # Unit tests (calculations, state machine, DB)
+│   │   └── test/                     # JUnit unit tests
 │   └── build.gradle.kts
-├── docs/                             # Architecture, Privacy, Specs
+├── docs/                             # Architecture, Privacy, Sensor Notes, Test Plan
+├── .gitignore
 ├── build.gradle.kts
 ├── settings.gradle.kts
-└── PROJECT_STATUS.md
+├── PROJECT_STATUS.md
+└── README.md
 ```
 
 ---
@@ -89,24 +89,27 @@ PROJECT/
 
 > [!WARNING]
 > **APEX RIDE is a ride-recording companion, not a safety device or navigation system.**
-> GPS and sensor measurements may be inaccurate or unavailable. Lean-angle values are experimental estimates and cannot be assumed to equal motorcycle lean. Set up the phone while parked, mount it securely, and **never look at or interact with your phone while riding**. Ride within your skill, traffic, road, and weather conditions.
+> GPS and sensor measurements may be inaccurate or unavailable. Lean-angle values are experimental estimates and have not been physically validated with reference instrumentation on a track. Set up and calibrate the phone while parked, mount it securely, and **never look at or interact with your phone while riding**.
 
 ---
 
 ## 🚀 Building & Running
 
 ### Prerequisites
-1. Microsoft OpenJDK 17 or Eclipse Temurin 17 LTS (`JAVA_HOME` set).
-2. Android SDK with Platform 34 and Build Tools 34.0.0 installed (`ANDROID_HOME` set).
+1. JDK 17 (`JAVA_HOME` configured).
+2. Android SDK Platform 34 & Build Tools 34.0.0 (`local.properties` with `sdk.dir=...` or `ANDROID_HOME` set).
 
 ### Gradle Commands
 ```bash
-# Build debug APK
-./gradlew assembleDebug
-
 # Run unit tests
 ./gradlew testDebugUnitTest
 
-# Install to connected device/emulator
-./gradlew installDebug
+# Build debug APK
+./gradlew assembleDebug
+
+# Build release APK
+./gradlew assembleRelease
 ```
+
+### Pushing to GitHub
+A standard Android `.gitignore` is included to exclude `build/`, `.gradle/`, `local.properties`, `.idea/`, and binary `*.apk` files from Git history. Upload generated APKs via **GitHub Releases**.

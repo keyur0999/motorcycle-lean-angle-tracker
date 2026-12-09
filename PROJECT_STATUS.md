@@ -3,14 +3,12 @@
 ## Project Overview
 APEX RIDE is a premium, minimal motorcycle ride recorder and telemetry dashboard for Android built with Kotlin, Jetpack Compose, Material 3, Room, DataStore, Android Location Services, and Android Sensor APIs.
 
-## Current Milestone: M10 - Telemetry Engine & ESP32 MPU6050 Repair Complete
+## Current Milestone: M11 - 3D Lean Angle System, Sensor Lifecycle & GitHub Organization Complete
 - **Status:** Complete, Tested & Verified
-- **Build Status:** `BUILD SUCCESSFUL` (72 actionable tasks executed/up-to-date)
-- **Primary Distributable Artifact:** `APEX_RIDE_RELEASE/APEX_RIDE_v1.0.apk` (11.30 MB)
-- **Root Convenience Copy:** `APEX_RIDE_v1.0.apk` (11.30 MB)
-- **Signature Verification:** Verified with Android APK Signature Scheme v2 (Signed, Standalone & Installable)
-- **SHA-256 Checksum:** `44CA60792CEB065D818D55F776BD43E6831A598F0F8B4EED09C32D654883D173`
-- **Test Status:** 29 / 29 unit tests passing (0 failures, 0 errors, 0 skipped)
+- **Build Status:** `BUILD SUCCESSFUL` (72 actionable tasks executed/up-to-date, zero compiler errors/warnings)
+- **Primary Distributable Artifact:** `APEX_RIDE_RELEASE/APEX_RIDE_v1.0.apk` (Release, Signed v2)
+- **Root Convenience Copy:** `APEX_RIDE_v1.0.apk`
+- **Test Status:** 40 / 40 unit tests passing (0 failures, 0 errors, 0 skipped)
 
 ---
 
