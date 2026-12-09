@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Angular apex / corner motif -->
+    <path
+        android:strokeColor="#42C8F5"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M28,76 L54,32 L80,76" />
+    <path
+        android:strokeColor="#4D83FF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M38,76 L54,48 L70,76" />
+    <path
+        android:fillColor="#42C8F5"
+        android:pathData="M54,24 A4,4 0 1 1 54,32 A4,4 0 1 1 54,24" />
+</vector>

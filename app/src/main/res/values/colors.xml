@@ -1,0 +1,9 @@
+<resources>
+    <color name="apex_black">#0B1016</color>
+    <color name="apex_surface_primary">#121A23</color>
+    <color name="apex_surface_raised">#1A2531</color>
+    <color name="apex_cyan">#42C8F5</color>
+    <color name="apex_blue">#4D83FF</color>
+    <color name="apex_text_primary">#F4F7FA</color>
+    <color name="apex_text_secondary">#95A5B5</color>
+</resources>

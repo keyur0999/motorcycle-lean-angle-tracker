@@ -1,0 +1,32 @@
+# Gradle & Build outputs
+.gradle/
+build/
+app/build/
+*/build/
+
+# Local configuration (machine-specific SDK paths)
+local.properties
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Keystores & secrets (never commit signing keys)
+*.jks
+*.keystore
+
+# Compiled APKs / Bundles (distribute via GitHub Releases)
+*.apk
+*.ap_
+*.aab
+APEX_RIDE_RELEASE/
+
+# OS / Misc
+.DS_Store
+Thumbs.db
+*.log
+*.hprof
