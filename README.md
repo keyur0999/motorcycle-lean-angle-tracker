@@ -1,113 +1,93 @@
-\<div align="center">
-
 # 🏍️ APEX RIDE
-
 ### Smart Motorcycle Telemetry & Ride Tracking System
 
 **Your Ride. Your Data. Your Performance.**
 
-An Android-based motorcycle telemetry application featuring real-time lean-angle monitoring, GPS ride tracking, performance analytics, and optional ESP32-based sensor integration.
+APEX RIDE is an Android-based motorcycle telemetry application designed to monitor riding data, estimate motorcycle lean angles, record rides, and analyze performance using smartphone sensors, GPS, and optional ESP32-based hardware.
 
-\<br/>
-
-
-
-\
-
-
-[Features](#-features) •
-[Architecture](#-architecture) •
-[Hardware](#-hardware-integration) •
-[Installation](#-installation) •
-[Documentation](#-documentation)
-
-\</div>
+![Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Language-Kotlin-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack_Compose-4285F4?logo=jetpackcompose&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue)
+![Status](https://img.shields.io/badge/Status-Active_Development-orange)
 
 ---
 
-## 📖 Overview
+## 📌 Overview
 
-**APEX RIDE** is a motorcycle telemetry and ride-recording application designed to help riders monitor their riding performance through real-time data.
+APEX RIDE transforms an Android smartphone into a motorcycle telemetry dashboard.
 
-The application transforms an Android smartphone into a motorcycle telemetry dashboard, providing information such as lean angle, GPS speed, distance traveled, ride duration, and maximum speed.
+It combines Android sensor technology, GPS tracking, orientation processing, and external hardware connectivity to provide useful riding information through a clean, motorsport-inspired interface.
 
-Unlike applications that depend entirely on external hardware, APEX RIDE combines Android's built-in sensors and GPS capabilities with optional ESP32-based hardware integration.
+The application is designed around three core principles:
 
-The application follows an offline-first approach, keeping ride records and telemetry data locally on the device.
+- **Real-time telemetry:** Monitor lean angle, speed, and riding information.
+- **Performance tracking:** Record rides and analyze historical performance.
+- **Privacy-first design:** Keep ride information stored locally without requiring user accounts or cloud services.
 
-### 🎯 Project Objectives
-
-- Develop a reliable motorcycle ride-recording application.
-- Implement real-time motorcycle lean-angle estimation.
-- Integrate smartphone sensors and external IMU hardware.
-- Record and analyze motorcycle performance data.
-- Provide an intuitive motorsport-inspired dashboard.
-- Maintain user privacy through local data storage.
-
----
+The project also explores external sensor integration through an ESP32 and MPU6050, allowing the application to receive orientation data independently of the smartphone's built-in sensors.
 
 ## ✨ Features
 
 ### 1. Real-Time Lean Angle Monitoring
 
-Monitor motorcycle lean-angle estimates through the application's telemetry system.
-
-Key capabilities:
-
-- Real-time lean-angle display.
-- Left and right lean detection.
-- 3D orientation processing.
-- Sensor calibration.
-- Multiple estimation approaches.
-- Optional external ESP32 sensor input.
-
-The application supports Android rotation-vector sensors and an external ESP32 + MPU6050 data source.
-
-Lean-angle estimation is experimental and should not be treated as professional measurement equipment.
-
-### 2. GPS-Based Ride Tracking
-
-Track important ride information using smartphone GPS.
-
-| Metric        | Description                   |
-| ------------- | ----------------------------- |
-| Current Speed | Real-time GPS speed           |
-| Top Speed     | Maximum recorded speed        |
-| Average Speed | Average speed during the ride |
-| Distance      | Total distance traveled       |
-| Duration      | Active ride duration          |
-| GPS Status    | Connection and signal status  |
-
-Additional functionality:
-
-- GPS accuracy filtering.
-- Impossible speed-jump rejection.
-- Stationary GPS drift rejection.
-- Haversine-based distance calculation.
-- Metric and imperial unit support.
-
-### 3. Ride Recording System
-
-APEX RIDE includes a dedicated ride-recording state machine.
-
-Supported ride states:
-
-`IDLE → RECORDING → PAUSED → RECORDING → COMPLETED`
+Monitor estimated motorcycle lean angles through the application's telemetry engine.
 
 Features include:
 
-- Start and stop recording.
-- Pause and resume functionality.
-- Accurate duration calculation.
-- Automatic ride statistics.
-- Individual ride history.
-- Ride renaming and deletion.
+- Live lean-angle visualization.
+- Left and right lean detection.
+- Three-dimensional orientation processing.
+- Parked sensor calibration.
+- Multiple orientation estimation approaches.
+- Support for different smartphone mounting orientations.
+- Optional ESP32 + MPU6050 integration.
+
+The application uses Android's rotation-vector sensors and complementary accelerometer/gyroscope processing where applicable.
+
+### 2. GPS Ride Tracking
+
+Track riding performance using smartphone GPS.
+
+| Metric | Description |
+|---|---|
+| Current Speed | Live GPS speed |
+| Top Speed | Maximum speed recorded |
+| Average Speed | Average riding speed |
+| Distance | Total distance traveled |
+| Duration | Active ride duration |
+| GPS Accuracy | Available GPS accuracy information |
+
+Additional capabilities:
+
+- GPS accuracy filtering.
+- Stationary drift rejection.
+- Invalid speed-jump filtering.
+- Haversine-based distance calculation.
+- Metric and imperial units.
+
+### 3. Ride Recording
+
+A dedicated ride state machine manages the recording lifecycle.
+
+**Ride Lifecycle**
+
+`IDLE → RECORDING → PAUSED → RECORDING → COMPLETED`
+
+Supported operations:
+
+- Start a ride.
+- Pause and resume recording.
+- Stop and complete a ride.
+- Calculate ride duration.
+- Generate ride statistics.
+- Save completed rides locally.
 
 ### 4. Ride History & Analytics
 
-Every completed ride can be saved locally for future reference.
+Review previously recorded rides through the application's history system.
 
-Recorded information includes:
+Available information includes:
 
 - Ride date and time.
 - Total distance.
@@ -116,159 +96,152 @@ Recorded information includes:
 - Maximum speed.
 - Maximum left lean angle.
 - Maximum right lean angle.
-- Available telemetry samples.
+- Recorded telemetry samples.
 
-Review individual rides through dedicated detail screens and telemetry graphs.
+Individual rides can be viewed, renamed, and deleted.
 
-### 5. ESP32 Hardware Integration
+### 5. ESP32 & MPU6050 Integration
 
-APEX RIDE supports optional external hardware integration using:
+APEX RIDE includes an external hardware communication system.
+
+**Supported hardware:**
 
 - ESP32 development board.
 - MPU6050 accelerometer and gyroscope.
 - Bluetooth Classic Serial Port Profile (SPP).
 
-The application includes Bluetooth communication and sensor-data parsing functionality.
+Communication capabilities:
 
-Supported incoming data formats include:
-
-- Lean-angle packets.
-- Roll-angle packets.
-- Compact left/right angle packets.
-- Six-axis accelerometer and gyroscope CSV data.
+- Bluetooth device discovery and connection.
+- Incoming telemetry parsing.
 - JSON-formatted sensor data.
-
-Additional capabilities:
-
-- Bluetooth device connection.
-- Sensor calibration and zero-tare functionality.
-- Axis inversion options.
+- CSV accelerometer and gyroscope data.
+- Roll and lean-angle packets.
+- Sensor calibration.
+- Axis inversion configuration.
 - Complementary filtering for six-axis sensor data.
 
-This integration allows an external IMU to provide orientation information independently of the smartphone's physical orientation.
+This integration provides a foundation for developing a dedicated motorcycle telemetry hardware module.
 
-### 6. Background Ride Recording
+### 6. Background Recording
 
-Ride recording can continue when the application is minimized or the screen is turned off.
+Ride recording is supported through an Android foreground service.
 
-Implemented using an Android foreground service with a persistent notification.
+This allows telemetry collection to continue when the application is minimized or the screen is turned off, subject to Android permissions and device restrictions.
 
-### 7. Offline-First & Privacy-Focused
+### 7. Offline-First Architecture
 
-APEX RIDE is designed around local data storage.
+APEX RIDE prioritizes local data storage and user privacy.
 
-- No user registration.
+- No account registration.
 - No login requirement.
-- No cloud synchronization.
-- No analytics or advertising SDKs.
-- Ride information stored locally using Room and SQLite.
+- No cloud dependency.
+- Local Room database using SQLite.
+- Local application preferences using DataStore.
 - Individual ride deletion.
 - Complete ride-data deletion through settings.
 
-Ride summaries also exclude precise GPS route coordinates by default.
+Ride summaries exclude precise GPS route coordinates by default.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Category                | Technologies                                            |
-| ----------------------- | ------------------------------------------------------- |
-| Programming Language    | Kotlin 1.9.22                                           |
-| Platform                | Android                                                 |
-| UI Framework            | Jetpack Compose                                         |
-| Design System           | Material 3                                              |
-| Architecture            | MVVM + Repository Pattern                               |
-| Local Database          | Room + SQLite                                           |
-| Preferences             | Jetpack DataStore                                       |
-| Location                | Google Fused Location Provider, Android LocationManager |
-| Sensors                 | Android SensorManager                                   |
-| External Hardware       | ESP32 + MPU6050                                         |
-| Communication           | Bluetooth Classic SPP                                   |
-| Asynchronous Operations | Kotlin Coroutines & Flow                                |
-| Navigation              | Navigation Compose                                      |
-| Build System            | Gradle 8.7                                              |
-| Android Gradle Plugin   | 8.3.2                                                   |
+| Category | Technology |
+|---|---|
+| Programming Language | Kotlin 1.9.22 |
+| Platform | Android |
+| UI Framework | Jetpack Compose |
+| Design System | Material 3 |
+| Architecture | MVVM |
+| Local Database | Room / SQLite |
+| Preferences | Jetpack DataStore |
+| Location | Fused Location Provider / LocationManager |
+| Sensors | Android SensorManager |
+| External Hardware | ESP32 / MPU6050 |
+| Communication | Bluetooth Classic SPP |
+| Asynchronous Programming | Kotlin Coroutines / Flow |
+| Navigation | Navigation Compose |
+| Build System | Gradle 8.7 |
+| Android Gradle Plugin | 8.3.2 |
 
-### Minimum Requirements
+### System Requirements
 
-| Requirement             | Version              |
-| ----------------------- | -------------------- |
-| Minimum Android Version | Android 8.0 (API 26) |
-| Target Android SDK      | API 34               |
-| Compile SDK             | API 34               |
-| Java                    | JDK 17               |
-| Kotlin                  | 1.9.22               |
+| Requirement | Version |
+|---|---|
+| Minimum Android | Android 8.0 (API 26) |
+| Compile SDK | API 34 |
+| Target SDK | API 34 |
+| Java | JDK 17 |
+| Kotlin | 1.9.22 |
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ Application Architecture
 
-APEX RIDE follows a modular Android architecture based on MVVM, repository abstractions, and Clean Architecture principles.
+APEX RIDE uses an MVVM-based architecture with repository abstractions and separated application responsibilities.
 
-The application separates presentation, business logic, data management, and background services.
+The architecture separates the user interface, telemetry processing, data sources, and background services.
 
 ```text
-                 APEX RIDE
-                     |
-        +------------+------------+
-        |                         |
-     UI Layer                ViewModels
-        |                         |
-        +------------+------------+
-                     |
-                Domain Layer
-                     |
-          +----------+----------+
-          |                     |
-     Ride Manager          Telemetry Engine
-          |                     |
-          +----------+----------+
-                     |
-                  Data Layer
-                     |
-       +-------------+-------------+
-       |             |             |
-     Sensors        GPS         Database
-       |             |             |
-    Android       Location       Room
-    SensorManager Services      SQLite
-       |
-    ESP32 + MPU6050
-       |
-   Bluetooth SPP
+                    APEX RIDE
+                        |
+          +-------------+-------------+
+          |                           |
+     Presentation                  ViewModels
+          |                           |
+          +-------------+-------------+
+                        |
+                   Domain Layer
+                        |
+             +----------+----------+
+             |                     |
+        Ride Manager          Telemetry Engine
+             |                     |
+             +----------+----------+
+                        |
+                    Data Layer
+                        |
+          +-------------+-------------+
+          |             |             |
+        Sensors        GPS         Database
+          |             |             |
+       Android       Location       Room
+       Sensor API    Provider      SQLite
+          |
+       Bluetooth
+          |
+     ESP32 + MPU6050
 ```
 
-### Core Components
+### Architecture Components
 
 **Presentation Layer**
-
 - Dashboard.
-- Ride History.
-- Ride Details.
-- Calibration.
+- Ride history.
+- Ride details.
+- Calibration interface.
 - Settings.
-- Reusable Compose components.
+- Reusable UI components.
 
 **Domain Layer**
-
 - Ride state machine.
 - Ride and telemetry models.
-- Lean-angle estimators.
+- Lean-angle calculation.
+- Orientation estimation.
 - Telemetry processing.
 
 **Data Layer**
-
 - Sensor data sources.
 - GPS tracking.
-- Bluetooth management.
-- Room database.
-- DataStore preferences.
+- Bluetooth communication.
+- Database repositories.
+- Local preferences.
 
 **Service Layer**
-
-- Foreground ride-recording service.
+- Foreground recording service.
 - Background telemetry collection.
-- Persistent ride notification.
+- Persistent recording notification.
 
 ---
 
@@ -277,81 +250,67 @@ The application separates presentation, business logic, data management, and bac
 ```text
 motorcycle-lean-angle-tracker/
 │
-├── APEX_RIDE_RELEASE/
-│   └── APEX_RIDE_v1.0.apk
-│
 ├── app/
 │   └── src/
 │       ├── main/
 │       │   ├── java/com/apexride/app/
+│       │   │   ├── data/
+│       │   │   │   ├── bluetooth/
+│       │   │   │   ├── database/
+│       │   │   │   ├── location/
+│       │   │   │   ├── preferences/
+│       │   │   │   └── sensors/
+│       │   │   │
+│       │   │   ├── domain/
+│       │   │   │   ├── models/
+│       │   │   │   ├── ride/
+│       │   │   │   └── telemetry/
+│       │   │   │
+│       │   │   ├── service/
+│       │   │   │   └── recording/
+│       │   │   │
+│       │   │   ├── share/
+│       │   │   │
+│       │   │   ├── ui/
+│       │   │   │   ├── calibration/
+│       │   │   │   ├── components/
+│       │   │   │   ├── dashboard/
+│       │   │   │   ├── history/
+│       │   │   │   ├── navigation/
+│       │   │   │   ├── ride_detail/
+│       │   │   │   ├── settings/
+│       │   │   │   └── theme/
+│       │   │   │
+│       │   │   └── util/
 │       │   │
-│       │   ├── data/
-│       │   │   ├── bluetooth/
-│       │   │   ├── database/
-│       │   │   ├── location/
-│       │   │   ├── preferences/
-│       │   │   └── sensors/
-│       │   │
-│       │   ├── domain/
-│       │   │   ├── models/
-│       │   │   ├── ride/
-│       │   │   └── telemetry/
-│       │   │
-│       │   ├── service/
-│       │   │   └── recording/
-│       │   │
-│       │   ├── share/
-│       │   │
-│       │   ├── ui/
-│       │   │   ├── calibration/
-│       │   │   ├── components/
-│       │   │   ├── dashboard/
-│       │   │   ├── history/
-│       │   │   ├── navigation/
-│       │   │   ├── ride_detail/
-│       │   │   ├── settings/
-│       │   │   └── theme/
-│       │   │
-│       │   └── util/
+│       │   └── res/
 │       │
 │       └── test/
+│
+├── APEX_RIDE_RELEASE/
+│   └── APEX_RIDE_v1.0.apk
 │
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── PRIVACY.md
 │   └── ...
 │
-├── PROJECT_STATUS.md
+├── gradle/
 ├── LICENSE
+├── PROJECT_STATUS.md
 ├── README.md
 ├── build.gradle.kts
 ├── settings.gradle.kts
-└── gradle/
+└── gradle.properties
 ```
 
 ---
 
-## 📥 Installation
+## ⚙️ Installation & Setup
 
-### Option 1: Download APK
+### Prerequisites
 
-You can download the available application build directly from this repository.
-
-**APK:** [`APEX_RIDE_v1.0.apk`](APEX_RIDE_RELEASE/APEX_RIDE_v1.0.apk)
-
-Installation:
-
-1. Download the APK.
-2. Open the downloaded file on your Android device.
-3. Allow installation from the relevant source if Android requests permission.
-4. Complete installation.
-5. Open APEX RIDE and grant the required permissions.
-
-**Note:** The distributed APK is signed with a debug signing configuration. It is not a production Play Store signing configuration.
-
-### Option 2: Build From Source
-
-#### Prerequisites
+Before building the application, make sure you have:
 
 - Android Studio.
 - JDK 17.
@@ -359,24 +318,28 @@ Installation:
 - Android Build Tools 34.
 - Git.
 
-#### Clone Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/keyur0999/motorcycle-lean-angle-tracker.git
+```
 
+Navigate into the project:
+
+```bash
 cd motorcycle-lean-angle-tracker
 ```
 
-#### Open in Android Studio
+### 2. Open the Project
 
-1. Open Android Studio.
-2. Select Open Project.
+1. Launch Android Studio.
+2. Select **Open**.
 3. Choose the cloned repository.
-4. Allow Gradle synchronization to complete.
+4. Allow Gradle synchronization to finish.
 5. Connect an Android device or start an emulator.
 6. Run the application.
 
-#### Build Using Gradle
+### 3. Build Using Gradle
 
 Build Debug APK:
 
@@ -396,13 +359,13 @@ Build Release APK:
 ./gradlew assembleRelease
 ```
 
-For Windows:
+**Windows users:**
 
 ```powershell
 .\gradlew.bat assembleDebug
 ```
 
-The generated debug APK can be found at:
+The generated debug APK is available at:
 
 ```text
 app/build/outputs/apk/debug/app-debug.apk
@@ -410,45 +373,57 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ---
 
+## 📱 Download
+
+An Android APK build is available in the repository.
+
+**[Download APEX RIDE v1.0](APEX_RIDE_RELEASE/APEX_RIDE_v1.0.apk)**
+
+For the latest builds and updates, check the repository's Releases section.
+
+---
+
 ## 🔬 Lean Angle Estimation
 
-Lean-angle estimation is one of the core engineering challenges of APEX RIDE.
+Lean-angle estimation is one of the central engineering challenges of APEX RIDE.
 
-The application includes different approaches to obtaining orientation information.
+The application explores different methods of estimating orientation.
 
-**Android Sensor-Based Orientation**
+### Android Sensor-Based Orientation
 
-Uses Android's built-in sensor APIs:
+The application uses Android sensor APIs, including:
 
-- TYPE_GAME_ROTATION_VECTOR
-- TYPE_ROTATION_VECTOR
-- TYPE_ACCELEROMETER
-- TYPE_GYROSCOPE
+- `TYPE_GAME_ROTATION_VECTOR`
+- `TYPE_ROTATION_VECTOR`
+- `TYPE_ACCELEROMETER`
+- `TYPE_GYROSCOPE`
 
-**Physics-Based Estimation**
+These sensors provide orientation and motion information that can be processed to estimate device lean.
 
-The application also implements a steady-state cornering estimator based on the relationship:
+### Physics-Based Estimation
 
-[
-\theta = \arctan\left(\frac{v \cdot \omega}{g}\right)
-]
+A steady-state cornering model can estimate theoretical lean angle using:
+
+$$
+\theta = \arctan\left(\frac{v\omega}{g}\right)
+$$
 
 Where:
 
-- θ = Estimated lean angle.
-- v = Vehicle speed.
-- ω = Angular velocity.
-- g = Gravitational acceleration.
+- θ represents the estimated lean angle.
+- v represents vehicle speed in metres per second.
+- ω represents angular velocity in radians per second.
+- g represents gravitational acceleration.
 
-This estimator uses quality checks to reject unreliable measurements.
+This model assumes steady-state cornering and is not a universal measurement of motorcycle chassis lean.
 
-**External IMU Estimation**
+### External IMU Processing
 
-An ESP32 + MPU6050 can provide external accelerometer and gyroscope readings through Bluetooth.
+The optional ESP32 + MPU6050 integration provides accelerometer and gyroscope readings through Bluetooth.
 
-The application supports complementary filtering for processing six-axis sensor information.
+Complementary filtering can combine these readings to estimate orientation while reducing some of the limitations associated with individual sensors.
 
-These approaches have different limitations. Smartphone orientation, motorcycle chassis lean, and physics-based estimates are not interchangeable measurements.
+**Important:** Smartphone orientation, external IMU orientation, and physics-based cornering estimates are different measurement approaches. Their accuracy depends on sensor placement, calibration, mounting, and operating conditions.
 
 ---
 
@@ -465,78 +440,44 @@ Testing areas include:
 - Lean-angle estimation.
 - Data formatting.
 
-Execute the test suite:
+Run the unit test suite:
 
 ```bash
 ./gradlew testDebugUnitTest
 ```
 
-Hardware-dependent behavior should additionally be tested on a physical Android device and with the supported ESP32 hardware.
+Physical-device and hardware testing are also important for validating sensor behavior, GPS tracking, Bluetooth communication, and background recording.
 
 ---
 
-## 🔐 Privacy
+## 🔐 Privacy & Data Management
 
-APEX RIDE follows an offline-first data management approach.
+APEX RIDE follows a local-first data management approach.
 
-Ride records, location information, and telemetry samples are stored locally using Room Database.
+Ride records and telemetry samples are stored locally using Room and SQLite.
 
-The application does not require an account or cloud service.
+The application does not require an account or cloud synchronization.
 
-Users can delete individual rides or clear their locally stored ride data through application settings.
+Users can manage their locally stored ride information through application settings.
 
-Read the detailed policy:
+Read more:
 
-[`docs/PRIVACY.md`](docs/PRIVACY.md)
-
----
-
-## 📚 Documentation
-
-Additional project documentation:
-
-- [Architecture Documentation](docs/ARCHITECTURE.md)
-- [Privacy & Data Retention](docs/PRIVACY.md)
-- [Project Development Status](PROJECT_STATUS.md)
+[Privacy Policy](docs/PRIVACY.md)
 
 ---
 
-## ⚠️ Safety Disclaimer
+## 🗺️ Roadmap
 
-APEX RIDE is an experimental motorcycle telemetry and ride-recording companion.
+Potential future development areas:
 
-**It is NOT a safety device, navigation system, professional telemetry instrument, or substitute for motorcycle safety equipment.**
-
-Important considerations:
-
-- Lean-angle measurements are experimental estimates.
-- GPS measurements may be inaccurate or unavailable.
-- Smartphone orientation does not necessarily represent motorcycle lean.
-- External sensor readings require correct mounting and calibration.
-- The application has not been established as a safety-certified measurement system.
-
-Always calibrate and configure the application while stationary.
-
-Secure your device properly before riding.
-
-**Never interact with, operate, or look at your smartphone while riding.**
-
-Ride responsibly and follow local traffic regulations.
-
----
-
-## 🚀 Future Development
-
-Potential areas for further development include:
-
-- Improved lean-angle estimation accuracy.
+- Improved lean-angle estimation.
 - Advanced IMU sensor fusion.
 - Dedicated ESP32 telemetry hardware.
-- Real-time telemetry visualization.
-- Enhanced ride performance analytics.
-- Data export and ride comparison.
-- Improved sensor calibration.
-- Additional hardware compatibility.
+- Enhanced real-time telemetry visualization.
+- Advanced ride analytics.
+- Ride comparison and data export.
+- Improved calibration algorithms.
+- Expanded hardware compatibility.
 
 ---
 
@@ -544,34 +485,42 @@ Potential areas for further development include:
 
 Contributions, suggestions, and bug reports are welcome.
 
-If you want to contribute:
+To contribute:
 
-1. Fork this repository.
+1. Fork the repository.
 2. Create a feature branch.
 3. Implement your changes.
 4. Test your implementation.
 5. Submit a Pull Request.
 
-For significant changes, consider opening an issue first to discuss the proposed implementation.
+For significant changes, open an issue to discuss the proposed implementation before submitting your work.
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License.
+This project is distributed under the MIT License.
 
 See the [LICENSE](LICENSE) file for details.
 
-##
+---
+
+## 👨‍💻 Author
+
+**Keyur Shrimali**
+
+Developer of APEX RIDE.
+
+Interested in Android development, embedded systems, sensor processing, and building practical engineering solutions.
+
+GitHub: [@keyur0999](https://github.com/keyur0999)
 
 ---
 
-\<div align="center">
+## ⭐ Support
 
-### 🏍️ APEX RIDE
+If you find APEX RIDE interesting or useful, consider giving the repository a star.
 
-**Built for riders. Engineered with technology.**
+Contributions, feedback, and suggestions are always welcome.
 
-If you find this project interesting, consider giving the repository a ⭐.
-
-\</div>
+**APEX RIDE — Built for Riders. Engineered with Technology.**
